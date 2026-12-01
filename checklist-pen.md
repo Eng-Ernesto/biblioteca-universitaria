@@ -1,11 +1,11 @@
-- [ ] 3+ páginas públicas
-- [ ] HTML5 semântico
-- [ ] Tabela de horários
-- [ ] Formulário com label e validação JS
-- [ ] CSS externo, Flexbox/Grid, mobile-first
-- [ ] Backoffice PHP com login
-- [ ] CRUD notícias, eventos, cursos
-- [ ] Ver candidaturas
-- [ ] W3C HTML e CSS
-- [ ] Relatório PDF (sitemap, W3C, backoffice)
+- [x] 3+ páginas públicas
+- [x] HTML5 semântico
+- [x] Tabela de horários
+- [x] Formulário com label e validação JS
+- [x] CSS externo, Flexbox/Grid, mobile-first
+- [x] Backoffice PHP com login
+- [x] CRUD notícias, eventos, cursos
+- [x] Ver candidaturas
+- [x] W3C HTML e CSS
+- [x] Relatório PDF (sitemap, W3C, backoffice)
 - [ ] ZIP com turma, período e nomes

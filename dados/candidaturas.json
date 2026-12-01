@@ -1,0 +1,13 @@
+[
+    {
+        "id": "1",
+        "nome": "Ana Miguel",
+        "numero": "20240015",
+        "email": "ana.miguel@exemplo.ao",
+        "telefone": "+244 923 000 000",
+        "curso": "Ciência da Computação",
+        "tipo": "reserva",
+        "mensagem": "Pretendo reservar um título de introdução à programação web.",
+        "criado_em": "2026-11-30T09:15:00+01:00"
+    }
+]

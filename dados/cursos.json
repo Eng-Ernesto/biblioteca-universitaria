@@ -1,0 +1,35 @@
+[
+    {
+        "id": "ciencia-da-computacao",
+        "nome": "Ciência da Computação",
+        "descricao": "Acervo de programação, bases de dados, redes e engenharia de software. Os títulos apoiam as cadeiras da licenciatura e o trabalho de fim de curso.",
+        "titulos": 480,
+        "servicos": [
+            "Empréstimo",
+            "Reserva",
+            "Sala de estudo"
+        ]
+    },
+    {
+        "id": "engenharia-informatica",
+        "nome": "Engenharia Informática",
+        "descricao": "Acervo de sistemas, hardware e projecto de software. Inclui manuais de laboratório e relatórios técnicos para consulta na sala de estudo.",
+        "titulos": 410,
+        "servicos": [
+            "Empréstimo",
+            "Reserva",
+            "Sala de estudo"
+        ]
+    },
+    {
+        "id": "gestao",
+        "nome": "Gestão",
+        "descricao": "Acervo de contabilidade, economia e administração. Serve as cadeiras teóricas e os trabalhos de grupo da licenciatura.",
+        "titulos": 360,
+        "servicos": [
+            "Empréstimo",
+            "Reserva",
+            "Sala de estudo"
+        ]
+    }
+]

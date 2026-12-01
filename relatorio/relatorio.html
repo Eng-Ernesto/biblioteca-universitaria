@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Relatório — Biblioteca Central Universitária</title>
+  <style>
+    @page { margin: 18mm 16mm; }
+    body { font-family: Georgia, "Times New Roman", serif; color: #1f2933; line-height: 1.45; font-size: 12pt; }
+    h1, h2, h3 { font-family: Georgia, serif; color: #0f6e6b; }
+    h1 { font-size: 22pt; margin-bottom: 0.2em; }
+    h2 { font-size: 16pt; margin-top: 1.4em; page-break-after: avoid; }
+    h3 { font-size: 13pt; page-break-after: avoid; }
+    .capa { min-height: 90vh; }
+    .meta { margin-top: 2em; }
+    .por-preencher { background: #f7f4ef; border-left: 4px solid #b45309; padding: 0.6em 0.8em; }
+    pre { font-family: "Courier New", monospace; font-size: 10pt; white-space: pre-wrap; background: #f7f4ef; padding: 0.8em; }
+    img { max-width: 100%; height: auto; border: 1px solid #e3dcd1; margin: 0.6em 0 1em; }
+    figcaption { font-family: "Segoe UI", sans-serif; font-size: 10pt; color: #3d4c57; margin-top: -0.6em; margin-bottom: 1em; }
+    ul { padding-left: 1.2em; }
+    code { font-family: "Courier New", monospace; font-size: 10.5pt; }
+  </style>
+</head>
+<body>
+  <section class="capa">
+    <p>IMETRO · Programação Web I</p>
+    <h1>Biblioteca Central Universitária</h1>
+    <p>Relatório técnico do projecto final.</p>
+    <div class="por-preencher">
+      <p><strong>Por preencher pelo grupo antes da entrega.</strong></p>
+      <p>Turma: ________________________________</p>
+      <p>Período: ________________________________</p>
+      <p>Nomes completos: ________________________________</p>
+    </div>
+    <p class="meta">1 de Dezembro de 2026</p>
+  </section>
+
+  <h2>2. Introdução e objectivo</h2>
+  <p>O projecto é o portal da Biblioteca Central Universitária, no campus IMETRO. O visitante consulta o horário, as notícias, os eventos e o acervo por curso, e envia um pedido pelo formulário. A equipa da biblioteca gere esse conteúdo numa área reservada.</p>
+  <p>A decisão do grupo, registada no repositório em 1.12.2026, segue o enunciado: páginas PHP simples com includes, dados em ficheiros JSON e validação com jQuery. Não há MySQL, PDO, MVC, router nem controllers.</p>
+
+  <h2>3. Arquitectura de informação</h2>
+  <pre>Portal público
+├── Início (index.php)
+│     ├── Boas-vindas
+│     ├── Horário (tabela)
+│     ├── Últimas notícias
+│     └── Próximos eventos
+├── Cursos / Acervo (cursos.php)
+│     └── Detalhe do curso (curso.php?id=)
+├── Contactos / Inscrições (contactos.php)
+│     └── Formulário → candidaturas.json
+└── Rodapé (morada, horário, contactos)
+
+Backoffice (sessão obrigatória)
+├── Entrar (login.php) / Sair (logout.php)
+├── Painel (backoffice/index.php)
+├── Notícias (listar, adicionar, editar, remover)
+├── Eventos (listar, adicionar, editar, remover)
+├── Cursos (listar, adicionar, editar, remover)
+└── Candidaturas (só leitura)</pre>
+  <p>Há três camadas. A apresentação é HTML5 semântico, <code>css/estilo.css</code> e <code>js/validacao.js</code> com jQuery. O servidor são as páginas PHP. Os dados estão em <code>dados/</code>, sem base de dados.</p>
+
+  <h2>4. Portal público</h2>
+  <p>A página inicial lê <code>noticias.json</code> e <code>eventos.json</code>. O horário está numa tabela com legenda e cabeçalhos com <code>scope</code>. Cursos e acervo lista os cursos em cartões; <code>curso.php?id=</code> mostra a descrição, o número aproximado de títulos e os serviços. Um identificador desconhecido responde com o estado 404.</p>
+  <p>O formulário de contactos pede nome, número de estudante, email, telefone, curso, tipo de pedido e mensagem. Cada campo tem <code>label</code>. O PHP valida outra vez e acrescenta o pedido a <code>candidaturas.json</code>.</p>
+  <figure>
+    <img src="capturas/inicio.png" alt="Página inicial com horário, notícias e eventos">
+    <figcaption>Página inicial: horário, notícias e próximos eventos.</figcaption>
+  </figure>
+  <figure>
+    <img src="capturas/cursos.png" alt="Três cartões de cursos em grelha">
+    <figcaption>Cursos e acervo, em três colunas no ecrã largo.</figcaption>
+  </figure>
+
+  <h2>5. Backoffice</h2>
+  <p>O acesso começa em <code>backoffice/login.php</code>, com sessão. As restantes páginas da pasta redireccionam para o login quando não há sessão. Sair está em <code>logout.php</code>.</p>
+  <p>Notícias, eventos e cursos têm lista, Adicionar, Editar e Remover. Remover pede confirmação. As alterações gravam no JSON correspondente e o portal público passa a mostrá-las. Candidaturas é uma tabela só de leitura, com data, nome, número, contacto, curso, tipo e mensagem.</p>
+  <p>As credenciais de demonstração não são repetidas neste relatório porque o repositório é público. Estão na página de entrada do backoffice e no README, e não são uma senha real.</p>
+  <figure>
+    <img src="capturas/painel.png" alt="Painel do backoffice com resumo e últimos pedidos">
+    <figcaption>Painel da área reservada.</figcaption>
+  </figure>
+
+  <h2>6. Validação e interactividade</h2>
+  <p>O ficheiro <code>js/validacao.js</code> usa jQuery, incluído localmente em <code>js/jquery.min.js</code> para a pen funcionar sem rede. No envio do formulário, cada campo é verificado. O erro aparece em texto por baixo do campo, com <code>aria-invalid</code>, e um resumo no topo lista os problemas. O primeiro campo inválido recebe o foco. O formulário tem <code>novalidate</code> para serem estas mensagens, e não as do navegador, a aparecerem na demonstração.</p>
+  <p>O PHP repete as mesmas regras antes de gravar. Um pedido sem o token de sessão é recusado.</p>
+
+  <h2>7. Design responsivo e acessibilidade</h2>
+  <p>O CSS é externo e mobile-first. A grelha de cartões tem uma coluna, passa a duas a partir de 640 px e a três a partir de 960 px. O menu empilha no telemóvel e fica em linha a partir de 720 px. O cabeçalho, o rodapé e as acções usam Flexbox. As cores são as do enunciado: fundo #f7f4ef, texto #1f2933, destaque #0f6e6b e acento #b45309. Os títulos usam Source Serif 4, com Georgia de recurso. O texto usa Source Sans 3, com system-ui de recurso. As fontes estão em <code>css/fontes/</code>.</p>
+  <p><code>:focus-visible</code> desenha um contorno #b45309. Há um atalho «Saltar para o conteúdo». Os erros do formulário não dependem só da cor. O contraste do texto principal, do menu e dos botões foi calculado acima de 4,5:1.</p>
+  <figure>
+    <img src="capturas/inicio-telemovel.png" alt="Página inicial com o menu empilhado no telemóvel">
+    <figcaption>A mesma página inicial com a largura de um telemóvel: menu empilhado e um cartão por linha.</figcaption>
+  </figure>
+
+  <h2>8. Comprovativos W3C</h2>
+  <p>Em 1.12.2026, o HTML renderizado foi enviado ao Nu Html Checker em validator.w3.org. O resultado, para o início, cursos, detalhe do curso, curso inexistente, contactos, login, painel, notícias, eventos, cursos do backoffice e candidaturas, foi: «The document validates according to the specified schema(s).» Não houve erros.</p>
+  <figure>
+    <img src="capturas/w3c-html.png" alt="Resultado do Nu Html Checker sem erros">
+    <figcaption>Resultado do validador HTML para a página inicial.</figcaption>
+  </figure>
+  <p>O ficheiro <code>css/estilo.css</code> foi enviado ao W3C CSS Validator (jigsaw.w3.org/css-validator), perfil CSS nível 3. O resultado foi: «Congratulations! No Error Found. This document validates as CSS level 3.» O validador registou avisos, não erros: repetição de descritores nos vários <code>@font-face</code> e lembretes para juntar cor de texto e cor de fundo. O contraste útil está definido no <code>body</code>, no menu, nos botões e no rodapé.</p>
+
+  <h2>9. Testes</h2>
+  <p>No Chrome foram percorridos o início, os cursos, o detalhe, o formulário e o backoffice. O formulário vazio mostra os erros em texto e não grava. Um pedido completo fica em <code>candidaturas.json</code> e aparece no painel. Login com senha errada é recusado. Com a sessão aberta, foi possível adicionar, editar e remover uma notícia e um curso de teste; o portal reflectiu a alteração. O acesso directo ao painel sem sessão volta ao login.</p>
+  <p>Firefox e Edge não estavam disponíveis neste ambiente. O grupo deve repetir o mesmo percurso nesses dois navegadores antes da defesa, e confirmar o foco com a tecla Tab. As ligações internas do menu, dos cartões e do rodapé foram seguidas no Chrome.</p>
+
+  <h2>10. Organização dos ficheiros e como correr</h2>
+  <p>O projecto segue a árvore do enunciado: páginas públicas na raiz, <code>includes/</code>, <code>backoffice/</code>, <code>css/</code>, <code>js/</code>, <code>imagens/</code> e <code>dados/</code>. O Apache, no contentor, não publica <code>dados/</code> nem <code>includes/</code> por HTTP. O PHP continua a ler e a gravar os JSON no disco.</p>
+  <pre>docker compose up --build</pre>
+  <p>O site fica em http://localhost:8080. A imagem é <code>php:8.3-apache</code>. Ao arrancar, o contentor dá permissão de escrita à pasta <code>dados/</code>.</p>
+
+  <h2>11. Divisão de tarefas</h2>
+  <p class="por-preencher">Por preencher pelo grupo: quem fez páginas, estilo, validação, backoffice, testes e relatório, e o que cada pessoa defende na oral.</p>
+
+  <h2>12. Conclusão</h2>
+  <p>O portal cumpre o enunciado da biblioteca universitária: páginas semânticas, horário em tabela, formulário com validação no cliente e no servidor, grelha responsiva e backoffice em PHP sobre JSON. Falta ao grupo escrever a turma, o período e os nomes na capa, repetir os testes em Firefox e Edge, e gravar o ZIP com esse nome.</p>
+</body>
+</html>

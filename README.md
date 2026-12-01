@@ -101,3 +101,22 @@ Capa com turma, período e nome completo de cada estudante.
 ## Pen
 ZIP desta pasta, com `css/`, `js/`, `imagens/` e as `.php` do portal e do backoffice, mais o `relatorio.pdf`.
 Nome do ZIP ou raiz da pen: Turma, Período, nome completo de cada estudante.
+
+## Como executar
+Na pasta do projecto:
+
+```
+docker compose up --build
+```
+
+Abrir http://localhost:8080
+
+O contentor dá permissão de escrita à pasta `dados/` ao arrancar. Sem Docker, com PHP 8.3:
+
+```
+php -S localhost:8080
+```
+
+Credenciais de demonstração do backoffice, também visíveis em `backoffice/login.php`: utilizador `biblioteca`, senha `Estudo2026`. Não são uma senha real. Não as copiar para o `relatorio.pdf` enquanto o repositório for público.
+
+Antes de gravar a pen, preencher na capa do relatório a turma, o período e o nome completo de cada estudante, e dar ao ZIP esse mesmo nome.

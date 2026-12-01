@@ -1,0 +1,14 @@
+[
+    {
+        "id": "1",
+        "titulo": "Reabertura da sala de estudo silenciosa",
+        "data": "2026-12-01",
+        "resumo": "A sala de estudo silenciosa do 2.º piso reabre hoje. O lugar destina-se à leitura individual. O acesso à sala é livre; o empréstimo pede o cartão de estudante."
+    },
+    {
+        "id": "2",
+        "titulo": "Novos títulos de programação web",
+        "data": "2026-11-28",
+        "resumo": "Chegaram títulos novos de programação web, disponíveis para empréstimo. O acervo de Ciência da Computação e de Engenharia Informática foi actualizado."
+    }
+]
