@@ -12,22 +12,50 @@ $eventos = array_values(array_filter(
     static fn ($evento): bool => is_array($evento) && (string) ($evento['data'] ?? '') >= $hoje
 ));
 $eventos = ordenar_por_data($eventos, false);
+$estado = estado_biblioteca();
 
 require __DIR__ . '/includes/cabecalho.php';
 ?>
-  <section class="abertura">
-    <p class="olho">Campus IMETRO</p>
-    <h1>Biblioteca Central Universitária</h1>
-    <p>A Biblioteca Central Universitária reúne o acervo das licenciaturas, salas de estudo e apoio à pesquisa. O acesso à leitura é livre. O empréstimo pede o cartão de estudante.</p>
-    <p class="accoes">
-      <a class="botao" href="cursos.php">Ver cursos e acervo</a>
-      <a class="botao botao-secundario" href="contactos.php">Falar com a biblioteca</a>
-    </p>
+  <section class="hero" aria-labelledby="titulo-principal">
+    <div class="hero-topo">
+      <div class="hero-texto">
+        <h1 id="titulo-principal">Leitura, estudo e apoio à pesquisa</h1>
+        <p>A Biblioteca Central Universitária reúne o acervo das licenciaturas, salas de estudo e apoio à pesquisa. O acesso à leitura é livre. O empréstimo pede o cartão de estudante.</p>
+        <p class="accoes">
+          <a class="botao" href="cursos.php">Ver cursos e acervo</a>
+          <a class="botao botao-claro" href="contactos.php?tipo=reserva">Reservar um livro</a>
+        </p>
+      </div>
+      <aside class="estado">
+        <p class="rotulo">Hoje</p>
+        <p class="estado-linha"><span class="ponto<?= $estado['aberta'] ? '' : ' ponto-fechado' ?>" aria-hidden="true"></span><?= e($estado['rotulo']) ?></p>
+        <p class="estado-horas"><?= e($estado['horas']) ?></p>
+        <p><a href="#horario">Ver horário completo</a></p>
+      </aside>
+    </div>
+    <nav class="atalhos" aria-label="Atalhos">
+      <a href="#horario">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>
+        Horário
+      </a>
+      <a href="cursos.php">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/><path d="M12 6v12"/></svg>
+        Cursos e acervo
+      </a>
+      <a href="contactos.php?tipo=reserva">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3-5 3z"/></svg>
+        Reservar livro
+      </a>
+      <a href="contactos.php">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M4 7l8 6 8-6"/></svg>
+        Contactos
+      </a>
+    </nav>
   </section>
 
-  <section class="seccao">
+  <section class="seccao" id="horario">
     <h2>Horário</h2>
-    <div class="tabela-rolavel">
+    <div class="tabela-cartao">
       <table>
         <caption>Horário de funcionamento da biblioteca</caption>
         <thead>

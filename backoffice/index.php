@@ -21,29 +21,28 @@ $recentes = array_slice($candidaturas, 0, 5);
 require RAIZ . '/includes/cabecalho.php';
 ?>
   <section class="abertura">
-    <p class="olho">Área reservada</p>
     <h1>Painel</h1>
     <p>A partir daqui gere as notícias, os eventos e os cursos. Os pedidos feitos no portal aparecem em Candidaturas, só para leitura.</p>
   </section>
   <section class="seccao">
     <h2>Resumo</h2>
-    <div class="grelha">
-      <article class="cartao">
+    <div class="grelha grelha-quatro">
+      <article class="cartao cartao-resumo">
         <h3>Notícias</h3>
         <p class="numero"><?= e((string) count($noticias)) ?></p>
         <p class="accoes"><a class="botao botao-secundario" href="noticias.php">Gerir</a></p>
       </article>
-      <article class="cartao">
+      <article class="cartao cartao-resumo">
         <h3>Eventos</h3>
         <p class="numero"><?= e((string) count($eventos)) ?></p>
         <p class="accoes"><a class="botao botao-secundario" href="eventos.php">Gerir</a></p>
       </article>
-      <article class="cartao">
+      <article class="cartao cartao-resumo">
         <h3>Cursos</h3>
         <p class="numero"><?= e((string) count($cursos)) ?></p>
         <p class="accoes"><a class="botao botao-secundario" href="cursos.php">Gerir</a></p>
       </article>
-      <article class="cartao">
+      <article class="cartao cartao-resumo">
         <h3>Candidaturas</h3>
         <p class="numero"><?= e((string) count($candidaturas)) ?></p>
         <p class="accoes"><a class="botao botao-secundario" href="candidaturas.php">Ver</a></p>

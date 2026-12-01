@@ -284,6 +284,40 @@ function formatar_data(string $iso): string
     return $iso;
 }
 
+function estado_biblioteca(?DateTimeImmutable $agora = null): array
+{
+    $agora = $agora ?? new DateTimeImmutable('now');
+    $dia = (int) $agora->format('N');
+    $minutos = ((int) $agora->format('G') * 60) + (int) $agora->format('i');
+    if ($dia === 7) {
+        return ['aberta' => false, 'rotulo' => 'Encerrada', 'horas' => 'Encerrada'];
+    }
+    if ($dia === 6) {
+        $abre = 8 * 60;
+        $fecha = 13 * 60;
+        $horas = '08:00–13:00';
+    } else {
+        $abre = 8 * 60;
+        $fecha = 20 * 60;
+        $horas = '08:00–20:00';
+    }
+    $aberta = $minutos >= $abre && $minutos < $fecha;
+    return [
+        'aberta' => $aberta,
+        'rotulo' => $aberta ? 'Aberta agora' : 'Encerrada',
+        'horas' => $horas,
+    ];
+}
+
+function texto_reserva(string $curso): string
+{
+    $texto = 'Pedido de reserva';
+    if ($curso !== '') {
+        $texto .= ' para ' . $curso;
+    }
+    return $texto . '. Confirme os dados e indique o livro, se já souber qual é.';
+}
+
 function formatar_momento(string $iso): string
 {
     try {
@@ -402,6 +436,7 @@ function validar_candidatura(array $entrada, array $nomesCursos): array
     $telefone = valor_texto($entrada, 'telefone');
     $curso = valor_texto($entrada, 'curso');
     $tipo = valor_texto($entrada, 'tipo');
+    $livro = valor_texto($entrada, 'livro');
     $mensagem = valor_texto($entrada, 'mensagem', true);
 
     if (comprimento($nome) < 3) {
@@ -432,6 +467,14 @@ function validar_candidatura(array $entrada, array $nomesCursos): array
         $erros['tipo'] = 'Escolha o tipo de pedido.';
     }
 
+    if ($tipo !== 'reserva') {
+        $livro = '';
+    } elseif ($livro !== '' && comprimento($livro) < 3) {
+        $erros['livro'] = 'Se indicar o livro, escreva pelo menos o título (3 caracteres).';
+    } elseif (comprimento($livro) > 160) {
+        $erros['livro'] = 'O título pode ter no máximo 160 caracteres.';
+    }
+
     if (comprimento($mensagem) < 10) {
         $erros['mensagem'] = 'Escreva a mensagem (pelo menos 10 caracteres).';
     } elseif (comprimento($mensagem) > 1000) {
@@ -447,6 +490,7 @@ function validar_candidatura(array $entrada, array $nomesCursos): array
             'telefone' => $telefone,
             'curso' => $curso,
             'tipo' => $tipo,
+            'livro' => $livro,
             'mensagem' => $mensagem,
         ],
     ];

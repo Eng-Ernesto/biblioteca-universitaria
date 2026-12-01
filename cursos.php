@@ -22,9 +22,9 @@ require __DIR__ . '/includes/cabecalho.php';
       <div class="grelha">
         <?php foreach ($cursos as $curso): ?>
           <?php if (!is_array($curso)) { continue; } ?>
-          <article class="cartao">
+          <article class="cartao cartao-curso">
             <h3><?= e((string) ($curso['nome'] ?? '')) ?></h3>
-            <p class="meta">Cerca de <?= e((string) ($curso['titulos'] ?? '0')) ?> títulos</p>
+            <p><span class="pilula">Cerca de <?= e((string) ($curso['titulos'] ?? '0')) ?> títulos</span></p>
             <p><?= e((string) ($curso['descricao'] ?? '')) ?></p>
             <p class="accoes"><a class="botao botao-secundario" href="curso.php?id=<?= e(rawurlencode((string) ($curso['id'] ?? ''))) ?>">Ver curso</a></p>
           </article>

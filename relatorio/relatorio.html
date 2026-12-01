@@ -6,14 +6,14 @@
   <style>
     @page { margin: 18mm 16mm; }
     body { font-family: Georgia, "Times New Roman", serif; color: #1f2933; line-height: 1.45; font-size: 12pt; }
-    h1, h2, h3 { font-family: Georgia, serif; color: #0f6e6b; }
+    h1, h2, h3 { font-family: Georgia, serif; color: #012650; }
     h1 { font-size: 22pt; margin-bottom: 0.2em; }
     h2 { font-size: 16pt; margin-top: 1.4em; page-break-after: avoid; }
     h3 { font-size: 13pt; page-break-after: avoid; }
     .capa { min-height: 90vh; }
     .meta { margin-top: 2em; }
-    .por-preencher { background: #f7f4ef; border-left: 4px solid #b45309; padding: 0.6em 0.8em; }
-    pre { font-family: "Courier New", monospace; font-size: 10pt; white-space: pre-wrap; background: #f7f4ef; padding: 0.8em; }
+    .por-preencher { background: #f4f4f4; border-left: 4px solid #7a5b00; padding: 0.6em 0.8em; }
+    pre { font-family: "Courier New", monospace; font-size: 10pt; white-space: pre-wrap; background: #f4f4f4; padding: 0.8em; }
     img { max-width: 100%; height: auto; border: 1px solid #e3dcd1; margin: 0.6em 0 1em; }
     figcaption { font-family: "Segoe UI", sans-serif; font-size: 10pt; color: #3d4c57; margin-top: -0.6em; margin-bottom: 1em; }
     ul { padding-left: 1.2em; }
@@ -82,12 +82,16 @@ Backoffice (sessão obrigatória)
   </figure>
 
   <h2>6. Validação e interactividade</h2>
-  <p>O ficheiro <code>js/validacao.js</code> usa jQuery, incluído localmente em <code>js/jquery.min.js</code> para a pen funcionar sem rede. No envio do formulário, cada campo é verificado. O erro aparece em texto por baixo do campo, com <code>aria-invalid</code>, e um resumo no topo lista os problemas. O primeiro campo inválido recebe o foco. O formulário tem <code>novalidate</code> para serem estas mensagens, e não as do navegador, a aparecerem na demonstração.</p>
+  <p>O ficheiro <code>js/validacao.js</code> usa jQuery, incluído localmente em <code>js/jquery.min.js</code> para a pen funcionar sem rede. No envio do formulário, cada campo é verificado. O erro aparece em texto por baixo do campo, com <code>aria-invalid</code>, e um resumo no topo lista os problemas. O primeiro campo inválido recebe o foco. O formulário tem <code>novalidate</code> para serem estas mensagens, e não as do navegador, a aparecerem na demonstração. Uma reserva pode trazer o curso já escolhido e mostra o campo opcional do título do livro.</p>
+  <figure>
+    <img src="capturas/contactos.png" alt="Formulário de reserva com o curso já escolhido">
+    <figcaption>Formulário de reserva, com o aviso e o título do livro opcional.</figcaption>
+  </figure>
   <p>O PHP repete as mesmas regras antes de gravar. Um pedido sem o token de sessão é recusado.</p>
 
   <h2>7. Design responsivo e acessibilidade</h2>
-  <p>O CSS é externo e mobile-first. A grelha de cartões tem uma coluna, passa a duas a partir de 640 px e a três a partir de 960 px. O menu empilha no telemóvel e fica em linha a partir de 720 px. O cabeçalho, o rodapé e as acções usam Flexbox. As cores são as do enunciado: fundo #f7f4ef, texto #1f2933, destaque #0f6e6b e acento #b45309. Os títulos usam Source Serif 4, com Georgia de recurso. O texto usa Source Sans 3, com system-ui de recurso. As fontes estão em <code>css/fontes/</code>.</p>
-  <p><code>:focus-visible</code> desenha um contorno #b45309. Há um atalho «Saltar para o conteúdo». Os erros do formulário não dependem só da cor. O contraste do texto principal, do menu e dos botões foi calculado acima de 4,5:1.</p>
+  <p>O CSS é externo e mobile-first. A grelha de cartões tem uma coluna, passa a duas a partir de 640 px e a três a partir de 960 px. O painel mostra quatro cartões nessa largura. O menu empilha no telemóvel e fica em linha a partir de 760 px. O cabeçalho, o hero, os atalhos e o rodapé usam Flexbox. A interface segue a direcção visual azul-marinho (#012650) e dourado (#ffcc03), com fundo #f4f4f4 e texto #1a2830. O dourado usado em texto pequeno sobre fundo claro é #7a5b00, para o contraste ficar acima de 4,5:1. Os títulos usam Source Serif 4, com Georgia de recurso. O texto usa Source Sans 3, com system-ui de recurso. As fontes estão em <code>css/fontes/</code>.</p>
+  <p><code>:focus-visible</code> desenha um contorno azul-marinho no fundo claro e dourado no cabeçalho, no hero e no rodapé. Há um atalho «Saltar para o conteúdo». Os erros do formulário não dependem só da cor. O texto branco sobre o azul-marinho, o texto azul-marinho sobre o botão dourado e o texto principal sobre o fundo claro ficam acima de 4,5:1.</p>
   <figure>
     <img src="capturas/inicio-telemovel.png" alt="Página inicial com o menu empilhado no telemóvel">
     <figcaption>A mesma página inicial com a largura de um telemóvel: menu empilhado e um cartão por linha.</figcaption>

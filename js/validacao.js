@@ -66,6 +66,14 @@
       if (valor !== "reserva" && valor !== "evento" && valor !== "contacto") {
         mensagem = "Escolha o tipo de pedido.";
       }
+    } else if (nome === "livro") {
+      if ($("#tipo").val() !== "reserva" || valor === "") {
+        mensagem = "";
+      } else if (comprimento(valor) < 3) {
+        mensagem = "Se indicar o livro, escreva pelo menos o título (3 caracteres).";
+      } else if (comprimento(valor) > 160) {
+        mensagem = "O título pode ter no máximo 160 caracteres.";
+      }
     } else if (nome === "mensagem") {
       if (comprimento(valor) < 10) {
         mensagem = "Escreva a mensagem (pelo menos 10 caracteres).";
@@ -108,9 +116,37 @@
     $zona.empty().append($caixa);
   }
 
+  function actualizarPedido() {
+    var tipo = $("#tipo").val();
+    var curso = $("#curso").val();
+    var $nota = $("#nota-pedido");
+    var $livro = $("#campo-livro");
+    if (!$nota.length) {
+      return;
+    }
+    if (tipo === "reserva") {
+      var frase = "Pedido de reserva";
+      if (curso) {
+        frase += " para " + curso;
+      }
+      frase += ". Confirme os dados e indique o livro, se já souber qual é.";
+      $("#nota-pedido-texto").text(frase);
+      $nota.prop("hidden", false);
+      $livro.prop("hidden", false);
+    } else {
+      $nota.prop("hidden", true);
+      $livro.prop("hidden", true);
+      if ($livro.length) {
+        definirErro($livro, "");
+      }
+    }
+  }
+
   $(function () {
     var $form = $("#formulario-contacto");
     if ($form.length) {
+      actualizarPedido();
+      $form.on("change", "#tipo, #curso", actualizarPedido);
       $form.on("blur", "input, select, textarea", function () {
         $(this).data("tocado", true);
         validarCampo($(this).closest(".campo"));

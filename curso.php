@@ -21,9 +21,16 @@ require __DIR__ . '/includes/cabecalho.php';
     <p><a class="botao" href="cursos.php">Voltar aos cursos</a></p>
   </section>
 <?php else: ?>
+  <?php
+    $nomeCurso = (string) ($curso['nome'] ?? '');
+    $ligacaoReserva = 'contactos.php?' . http_build_query(['tipo' => 'reserva', 'curso' => $nomeCurso]);
+    $ligacaoContacto = 'contactos.php?' . http_build_query(['tipo' => 'contacto', 'curso' => $nomeCurso]);
+  ?>
   <section class="abertura">
-    <p class="olho">Acervo</p>
-    <h1><?= e((string) ($curso['nome'] ?? '')) ?></h1>
+    <nav class="migalhas" aria-label="Percurso">
+      <a href="cursos.php">Cursos e acervo</a> / <?= e($nomeCurso) ?>
+    </nav>
+    <h1><?= e($nomeCurso) ?></h1>
     <p><?= e((string) ($curso['descricao'] ?? '')) ?></p>
   </section>
   <section class="seccao">
@@ -50,8 +57,9 @@ require __DIR__ . '/includes/cabecalho.php';
       </div>
     </dl>
     <p class="accoes">
-      <a class="botao" href="contactos.php">Pedir reserva ou contacto</a>
-      <a class="botao botao-secundario" href="cursos.php">Todos os cursos</a>
+      <a class="botao" href="<?= e($ligacaoReserva) ?>">Reservar um livro</a>
+      <a class="botao botao-secundario" href="<?= e($ligacaoContacto) ?>">Outro contacto</a>
+      <a class="ligacao-simples" href="cursos.php">← Todos os cursos</a>
     </p>
   </section>
 <?php endif; ?>

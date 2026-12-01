@@ -36,6 +36,7 @@ require RAIZ . '/includes/cabecalho.php';
               <th scope="col">Contacto</th>
               <th scope="col">Curso</th>
               <th scope="col">Tipo</th>
+              <th scope="col">Livro</th>
               <th scope="col">Mensagem</th>
             </tr>
           </thead>
@@ -52,6 +53,7 @@ require RAIZ . '/includes/cabecalho.php';
                 </td>
                 <td><?= e((string) ($pedido['curso'] ?? '')) ?></td>
                 <td><?= e(rotulo_tipo((string) ($pedido['tipo'] ?? ''))) ?></td>
+                <td><?= e((string) (($pedido['livro'] ?? '') !== '' ? $pedido['livro'] : '—')) ?></td>
                 <td class="mensagem"><?= e((string) ($pedido['mensagem'] ?? '')) ?></td>
               </tr>
             <?php endforeach; ?>
